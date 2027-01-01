@@ -1,0 +1,377 @@
+{
+  "controller": "UNIHIKER K10 0.0.11 / Mind+ V2 2.0.8 / MakerSeed offlineVoiceK10 0.1.0",
+  "classification": "V0.1.0 已审核构建的 Mind+ 原生 Blockly 离线渲染；对应工作区逐项截图裁切",
+  "count": 23,
+  "hiddenCompatibilityCount": 0,
+  "images": [
+    {
+      "opcode": "begin",
+      "file": "begin.png",
+      "sha256": "d3bb85d8074b48531f4673007f604e680ca0c0297d4349f349697e5235ad66e4",
+      "width": 372,
+      "height": 73,
+      "name": "初始化离线唤醒模型",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "选择 small（推荐）或 tiny（较小）；在注册词之前执行。重新初始化会清除原词库。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "configure",
+      "file": "configure.png",
+      "sha256": "fd95f05bfdb84231b098667bd08b19825e315326924098d1e2c8ec2896dbfa4a",
+      "width": 510,
+      "height": 73,
+      "name": "设置语音识别模式与唤醒时间",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "直接：不需唤醒，识别通用命令。单次：有效命令后退出。连续：有效命令续期。单位毫秒，示例 6000。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "addWake",
+      "file": "addWake.png",
+      "sha256": "0c41838bcf781fd13fbe79e708d1c4158b1a2d93192ce7745119754fd2adf7fa",
+      "width": 739,
+      "height": 73,
+      "name": "添加唤醒词",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "ID 为唤醒词编号；名称用于说明，拼音或英语音素用于识别。可添加多个不同唤醒词。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "addCommand",
+      "file": "addCommand.png",
+      "sha256": "76abec7ef7f81cd792ec7ff6262c0e21fac4a66c783158b48728474ed50ff814",
+      "width": 849,
+      "height": 73,
+      "name": "添加语音识别命令词",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "通用命令；在所有已唤醒组及直接模式有效，命令 ID 在全部命令中唯一。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "addCommandForWake",
+      "file": "addCommandForWake.png",
+      "sha256": "8c0a1c3205f34eae1d5cd6f810e5e9eb80cc391a590bb05d0989a45b01693633",
+      "width": 931,
+      "height": 73,
+      "name": "为唤醒词添加专属命令",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "先注册对应唤醒 ID；只有该组处于唤醒状态时才识别绑定命令。不要复用命令 ID 或拼音。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "update",
+      "file": "update.png",
+      "sha256": "bad4aecd253bcbb33728cd456b5fb74dba31f26026f6d171a9de5713e28ad78b",
+      "width": 249,
+      "height": 72,
+      "name": "读取麦克风并识别",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "循环内反复调用；更新本次事件和音频统计，随后立即判断检测积木。避免长时间阻塞。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "awake",
+      "file": "awake.png",
+      "sha256": "f825d440244f8225ce3dd1b627df20e6ec9c5cc3166eb001b8722ba0e2c9b92c",
+      "width": 357,
+      "height": 56,
+      "name": "语音识别当前状态为唤醒？",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "布尔型，会话状态；用于屏幕提示、控制交互流程。与本轮刚检测到唤醒词不同。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "wakeEvent",
+      "file": "wakeEvent.png",
+      "sha256": "0a8768ad9ee6c59da9e287f4058c209c547a953f44416d0763221f0a34047669",
+      "width": 297,
+      "height": 56,
+      "name": "本次识别到唤醒词？",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "布尔型，仅本次 update 的事件；多个唤醒词共享同一响应时使用。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "wakeDetected",
+      "file": "wakeDetected.png",
+      "sha256": "725515e40bb87426fe5f7bd5cb8b8c1fbac74203cd02e8213bf46dd6c1694ab8",
+      "width": 339,
+      "height": 58,
+      "name": "检测到唤醒词 ID？",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "布尔型，判断本次刚识别的指定唤醒词，例如不同角色播放不同提示。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "commandDetected",
+      "file": "commandDetected.png",
+      "sha256": "230b4bc0f303bf54d72fe856df088d880f38932c1d118c38f957813dc629af22",
+      "width": 339,
+      "height": 58,
+      "name": "检测到命令词 ID？",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "布尔型，本次有效命令事件；放进如果积木，避免重复触发。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "activeWakeId",
+      "file": "activeWakeId.png",
+      "sha256": "ec169fbb1b54a376af36c0fc7a2ef32d74acc244f0285d33b89091b5f1b88119",
+      "width": 370,
+      "height": 56,
+      "name": "当前唤醒词 ID",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "会话持续期间的组 ID，未唤醒为 -1；单次命令后退出会返回 -1。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "lastWakeId",
+      "file": "lastWakeId.png",
+      "sha256": "fe6655c5531bbfb5eb0af3a5d549eb3dfccc32a3cdab10631fac33f5af8028bd",
+      "width": 390,
+      "height": 56,
+      "name": "本次识别的唤醒词 ID",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "本次更新事件发生时返回对应 ID，无为 -1；可统一输出或按编号分支。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "lastCommandId",
+      "file": "lastCommandId.png",
+      "sha256": "af6ed1030ffa8f3a15a7ae1c08683007a2ae68ed6b9ad7c44080a7ff958d1132",
+      "width": 390,
+      "height": 56,
+      "name": "本次识别的命令词 ID",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "本次更新收到有效命令时返回 ID，无为 -1；用来替代多条编号判断或做记录。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "sleep",
+      "file": "sleep.png",
+      "sha256": "29fb4ca1f83412e871f42a5870ea4107e9894c96ad2c0e92a68e405111a216f5",
+      "width": 209,
+      "height": 72,
+      "name": "退出唤醒状态",
+      "category": "基础功能",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "立即结束当前会话，回到等待唤醒；词库不变。课堂可为再见命令调用。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "clear",
+      "file": "clear.png",
+      "sha256": "3783a0457a7621a705710683278b1179a48611959c76f15ee2cde5fd7a4a0832",
+      "width": 309,
+      "height": 72,
+      "name": "清空所有唤醒词和命令词",
+      "category": "词库管理",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "删除当前注册词库和会话，随后可重新注册；不是清除音频文件。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "stop",
+      "file": "stop.png",
+      "sha256": "8df3d2bbd43d699ff36dcb407d0108bebe5ed55a9a64bf417e1c4b3c8abf8189",
+      "width": 209,
+      "height": 72,
+      "name": "停止离线唤醒",
+      "category": "词库管理",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "停止引擎；重新使用需再次初始化并注册词库。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "ready",
+      "file": "ready.png",
+      "sha256": "6ebae4bd40ce804cea030d266d418c385e818c3f98486ec03d94bc048116452a",
+      "width": 277,
+      "height": 56,
+      "name": "唤醒引擎已就绪？",
+      "category": "高级调试",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "判断初始化是否成功；用于启动诊断，不代表当前语音一定可识别。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "error",
+      "file": "error.png",
+      "sha256": "49630f53111a6541e247ff7c7fa72c56c456769448346d5e51176a00037c87d5",
+      "width": 201,
+      "height": 56,
+      "name": "最近错误码",
+      "category": "高级调试",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "0 表示该操作无错误；非零定位注册、模式、音频等问题。及时读取，随后操作可能覆盖。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "peak",
+      "file": "peak.png",
+      "sha256": "48c4d2cdb7b51e9b4edf5a9da7099a9554bba53303c95a6dc70c388c06a94165",
+      "width": 201,
+      "height": 56,
+      "name": "麦克风峰值",
+      "category": "高级调试",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "当前 20 ms PCM 绝对峰值，不是分贝；用于排查通道、声音过低或噪声。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "score",
+      "file": "score.png",
+      "sha256": "716c896ed932c1cd94ec205a307d4bd3b31de6a223f0ea7928d9379391c4f4e1",
+      "width": 221,
+      "height": 56,
+      "name": "本次匹配分数",
+      "category": "高级调试",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "有效匹配的强度，不是准确率或百分比；无接受的事件为 0。用于调试，初学者通常不用。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "channel",
+      "file": "channel.png",
+      "sha256": "352ec5d7f598a29707d98da77853ab03d304529b64f1cd8d4cd8ac6ff2d560a9",
+      "width": 291,
+      "height": 72,
+      "name": "选择麦克风通道",
+      "category": "高级调试",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "0 或 1，默认 1；排查无声音时比较峰值，不必常规修改。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "sensitivityPreset",
+      "file": "sensitivityPreset.png",
+      "sha256": "278f5088654a2669a2c1e9a6089009d0851598df8a2d12f992dfb817ba08a039",
+      "width": 319,
+      "height": 72,
+      "name": "设置识别灵敏度",
+      "category": "高级调试",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "低更严格、标准默认、高更敏感。优先使用预设，避免误触发。"
+        }
+      ],
+      "hiddenCompatibility": false
+    },
+    {
+      "opcode": "sensitivity",
+      "file": "sensitivity.png",
+      "sha256": "c6b03af56a9f17a9e8037cd1062e9b0a8139d859c2c008199d88b94c5b718876",
+      "width": 297,
+      "height": 72,
+      "name": "高级识别阈值偏移",
+      "category": "高级调试",
+      "fields": [
+        {
+          "name": "使用方法",
+          "text": "范围 -0.2～0.35；正值更严格、负值更敏感。通常使用标准预设，只有量化测试才调整。"
+        }
+      ],
+      "hiddenCompatibility": false
+    }
+  ],
+  "sourceImageSha256": "e14d871ca0a4bd330c4124db91b092a72cc07f4b07e67e1e385eaca0d89b735f"
+}

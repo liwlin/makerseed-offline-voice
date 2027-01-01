@@ -1,0 +1,19 @@
+{
+  "artifact": "MakerSeed_offlineVoiceK10_V0.1.0_binary.zip",
+  "bytes": 746957,
+  "sha256": "27eeb20b19e37bbbfcbfea8264613f2a19fec924c3b589665bdf81483c3495d4",
+  "archive_sha256": "0ca003f706f1deb74cb75c835fdaa8ab73666d2c569a40599d935e2798b35ab5",
+  "files": {
+    "LICENSE-MindPlus": "2026a0882b0a2e979f6d65aeba44143d46f3cffced6b49f06ef23a9b91013796",
+    "config.json": "dfbac2db411c41a3438fc665256f39dff1715206418cd07945b1a5e6241ef238",
+    "cover.png": "a10c1cfa94e81793c15e77d48f7e37e871d111107c792297d600bb17a85a8d63",
+    "libraries/MakerSeedVoiceK10/LICENSE-upstream": "71e0e769fa391f533d42114fd16e0da82379dd6cee4d5fc85b6c13df4a8eebc6",
+    "libraries/MakerSeedVoiceK10/library.properties": "f75ea2df1e5de5986c7e94fd583c1b6eb5c90e8c859e8d6440e3fef36d8bcb7b",
+    "libraries/MakerSeedVoiceK10/src/MakerSeedVoiceK10.h": "2a3c43b2b3c81129b79a97515a3576c206c4e94ee85770207ca130b2d240b717",
+    "libraries/MakerSeedVoiceK10/src/esp32s3/libMakerSeedVoiceK10.a": "0ca003f706f1deb74cb75c835fdaa8ab73666d2c569a40599d935e2798b35ab5",
+    "main.js": "2822a0d252e2b87dda4a0421e1e2536e21db292899075036e8c1fe55f1d1b428"
+  },
+  "implementation_source_files": 0,
+  "debug_sections": false,
+  "ui_js_matches_v0.1.0": true
+}
